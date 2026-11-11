@@ -45,4 +45,16 @@ class CareerFlowTest(unittest.TestCase):
             self.assertNotEqual(u.password_hash,"a long example password")
             self.assertTrue(u.check_password("a long example password"))
 
+    def test_admin_registration_and_application_counts(self):
+        with self.app.app_context():
+            admin=User(email="admin@example.org",role="admin"); admin.set_password("admin-passphrase-long"); db.session.add(admin)
+            student=User(email="student@example.test",role="student"); student.set_password("student-passphrase-long"); db.session.add(student); db.session.commit()
+            db.session.add(Application(user_id=student.id,company="Demo",title="Demo role",status="Applied")); db.session.commit()
+        c=self.client
+        c.post("/login",data={"email":"admin@example.org","password":"admin-passphrase-long"})
+        response=c.get("/dashboard")
+        self.assertEqual(response.status_code,200)
+        self.assertIn(b"Student accounts",response.data)
+        self.assertIn(b"Job applications tracked",response.data)
+
 if __name__=="__main__": unittest.main()

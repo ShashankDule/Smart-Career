@@ -6,6 +6,16 @@ Mobile-friendly Flask platform for resume creation, heuristic ATS feedback, demo
 
 Requires Python 3.10+. Run `pip install -r requirements.txt`, copy `.env.example` to `.env`, set a long random `SECRET_KEY`, then run `python run.py`. Open http://127.0.0.1:5000. SQLite is created under `instance/`.
 
+For temporary phone testing on the same trusted Wi-Fi, set `HOST=0.0.0.0` before starting the app, then open `http://COMPUTER-LAN-IP:5000` on the phone. Find the computer's private LAN IPv4 address in Windows Settings or `ipconfig`. This exposes the development server to devices on that network; use only a trusted network and stop the server when finished. It is not an internet deployment.
+
+## Classroom demonstration data and admin
+
+`python seed_demo.py --count 500` adds up to 500 clearly synthetic student profiles and 125 sample job applications to the local database. It is idempotent. Names are marked DEMO, emails use the reserved `.test` domain, and each record states it is fictional. Do not describe these as real registrations or outcomes. The local admin report is at `/dashboard` after admin login; students register at `/register`, and their own application tracker is `/jobs/applications`.
+
+The local admin is created with `python create_admin.py`; that command generates and prints a new one-time password each time it runs. Keep it private. Do not add the local SQLite file to GitHub.
+
+Do not commit `instance/smart-career.sqlite` or real student data to GitHub. Git is source/version control, not a database service or live API host. The `.gitignore` intentionally excludes `instance/`. Keep migrations/schema and fictional seeds in Git; use local SQLite for local tests or a managed PostgreSQL database attached to a hosted web service for shared accounts. Back up/secure the actual database separately.
+
 For deployment run `gunicorn run:app` with a persistent PostgreSQL `DATABASE_URL` and secret `SECRET_KEY`. Configure HTTPS and secure cookies at the host. Verify current provider pricing, sleep behavior, and persistence before choosing a hosting plan. No live deployment is claimed.
 
 The app includes student registration/login, resume editor/preview, eight template labels, transparent ATS heuristic, application tracking, PDF/DOCX and account JSON exports, account deletion, starter interview questions, and a basic skill gap map. The footer credits Shashank Dule. Optional Adzuna live search and SMTP password reset are implemented but require operator credentials. Institution verification/consent and comprehensive placement reporting are still not implemented. Example jobs are fictional demo data and labelled as such. No verified employer ATS scoring or cloud document storage is included.

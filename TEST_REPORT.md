@@ -20,5 +20,7 @@ Executed locally with Python 3.15.2 and installed dependencies on 2026-11-11.
 | Account export | Own JSON data export responds | JSON attachment header | PASS |
 | Password reset request page | Reset request form renders without exposing account state | HTTP 200 | PASS |
 | Footer visual check | User attribution visible in browser | “Created by Shashank Dule” visible on home page | PASS |
+| Admin counts overview | Admin can view aggregate student and application counts | Test admin receives HTTP 200 with both count labels | PASS |
+| Synthetic dataset seed | Create 500 fictional profiles and sample tracking records | 500 synthetic accounts and 125 demo applications added locally; 1 pre-existing student remained | PASS |
 
-The test suite was run with `python -m unittest discover -s tests -v`; 2 tests passed. A local browser check verified the home page and attribution footer. This is a smoke suite, not comprehensive security, cross-device/mobile, production database, or public deployment validation. Live feed and SMTP delivery were not tested because the required credentials are not configured. Warnings were emitted by dependency APIs and Python datetime usage; they did not fail these checks.
+The test suite was run with `python -m unittest discover -s tests -v`; 3 tests passed. A local browser check verified the home page and attribution footer, and the registration route returned HTTP 200. This is a smoke suite, not comprehensive security, cross-device/mobile, production database, or public deployment validation. Live feed and SMTP delivery were not tested because the required credentials are not configured. Warnings were emitted by dependency APIs and Python datetime usage; they did not fail these checks.
