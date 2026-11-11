@@ -50,11 +50,19 @@ class CareerFlowTest(unittest.TestCase):
             admin=User(email="admin@example.org",role="admin"); admin.set_password("admin-passphrase-long"); db.session.add(admin)
             student=User(email="student@example.test",role="student"); student.set_password("student-passphrase-long"); db.session.add(student); db.session.commit()
             db.session.add(Application(user_id=student.id,company="Demo",title="Demo role",status="Applied")); db.session.commit()
+            student_id=student.id
         c=self.client
         c.post("/login",data={"email":"admin@example.org","password":"admin-passphrase-long"})
         response=c.get("/dashboard")
         self.assertEqual(response.status_code,200)
         self.assertIn(b"Student accounts",response.data)
-        self.assertIn(b"Job applications tracked",response.data)
+        self.assertIn(b"Applications tracked",response.data)
+        jobs=c.get("/jobs/")
+        self.assertEqual(jobs.status_code,200)
+        self.assertIn(b"Find roles to explore",jobs.data)
+        directory=c.get("/admin/students")
+        self.assertEqual(directory.status_code,200)
+        self.assertIn(b"student@example.test",directory.data)
+        self.assertEqual(c.get(f"/admin/students/{student_id}").status_code,200)
 
 if __name__=="__main__": unittest.main()

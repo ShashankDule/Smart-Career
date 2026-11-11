@@ -12,13 +12,14 @@ STAGES=["Interested","Resume Prepared","Applied","Application Viewed","Shortlist
 def index():
     q=request.args.get("q","").strip(); query=Job.query
     if q: query=query.filter((Job.title.ilike(f"%{q}%"))|(Job.location.ilike(f"%{q}%"))|(Job.required_skills.ilike(f"%{q}%")))
-    skills={x.strip().lower() for x in (current_user.resume.skills or "").split(",") if x.strip()}; results=[]
+    resume=current_user.resume
+    skills={x.strip().lower() for x in ((resume.skills if resume else "") or "").split(",") if x.strip()}; results=[]
     for job in query.order_by(Job.created_at.desc()).all():
         req={x.strip().lower() for x in job.required_skills.split(",") if x.strip()}; results.append((job,round(100*len(req&skills)/max(1,len(req))),sorted(req&skills),sorted(req-skills)))
     # Optional Adzuna integration. Credentials are supplied by the operator; demo database jobs remain clearly labelled.
     app_id=os.getenv("ADZUNA_APP_ID"); app_key=os.getenv("ADZUNA_APP_KEY")
     if app_id and app_key:
-        term=q or current_user.resume.target_role or "graduate"
+        term=q or (resume.target_role if resume else "") or "graduate"
         params=urllib.parse.urlencode({"app_id":app_id,"app_key":app_key,"results_per_page":10,"what":term,"content-type":"application/json"})
         country=os.getenv("ADZUNA_COUNTRY","gb")
         try:

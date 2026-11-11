@@ -26,9 +26,11 @@ def create_app(test_config=None):
     from .jobs import bp as jobs_bp
     from .career import bp as career_bp
     from .account import bp as account_bp
+    from .admin import bp as admin_bp
     app.register_blueprint(auth_bp); app.register_blueprint(main_bp)
     app.register_blueprint(resume_bp, url_prefix="/resume"); app.register_blueprint(jobs_bp, url_prefix="/jobs")
     app.register_blueprint(career_bp, url_prefix="/career"); app.register_blueprint(account_bp, url_prefix="/account")
+    app.register_blueprint(admin_bp, url_prefix="/admin")
     with app.app_context():
         db.create_all()
         if not models.Job.query.first():

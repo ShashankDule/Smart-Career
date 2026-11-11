@@ -3,7 +3,7 @@ import secrets
 from app import create_app, db
 from app.models import User
 
-EMAIL="admin@smartcareer.local"
+EMAIL="admin@smartcareer.example.com"
 app=create_app()
 with app.app_context():
     user=User.query.filter_by(email=EMAIL).first()
