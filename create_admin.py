@@ -24,5 +24,4 @@ with app.app_context():
     db.session.commit()
 
 print(f"Admin login: {ADMIN_EMAIL}")
-print(f"ADMIN_PASSWORD ={ADMIN_PASSWORD}")
 print("Admin password has been set.")

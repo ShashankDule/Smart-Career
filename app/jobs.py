@@ -31,7 +31,8 @@ def index():
                 results.append(({"id":None,"title":title,"company":company,"location":loc,"description":desc[:500],"required_skills":", ".join(sorted(req_skills)),"source":"Adzuna","url":item.get("redirect_url","")},round(100*len(req_skills)/max(1,len(skills))),sorted(req_skills),[]))
         except Exception:
             flash("Live job feed could not be reached. Showing available local listings.","warning")
-    return render_template("jobs.html",results=results,q=q)
+    google_cse_id=os.getenv("GOOGLE_CSE_ID","").strip()
+    return render_template("jobs.html",results=results,q=q,google_cse_id=google_cse_id)
 @bp.post("/<int:job_id>/apply")
 @login_required
 def apply(job_id):
