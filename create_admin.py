@@ -1,19 +1,28 @@
-"""Create a local admin login and print a one-time generated password."""
-import secrets
+"""Create or update the local admin account."""
+
 from app import create_app, db
 from app.models import User
 
-EMAIL="admin@smartcareer.example.com"
-app=create_app()
+# Set your admin login here:
+ADMIN_EMAIL = "admin@smartcareer.shashank.com"
+ADMIN_PASSWORD = "Shashankdule@0712"  # At least 12 characters
+
+if len(ADMIN_PASSWORD) < 12:
+    raise SystemExit("ADMIN_PASSWORD must be at least 12 characters long.")
+
+app = create_app()
+
 with app.app_context():
-    user=User.query.filter_by(email=EMAIL).first()
+    user = User.query.filter_by(email=ADMIN_EMAIL).first()
+
     if user is None:
-        user=User(email=EMAIL,role="admin")
+        user = User(email=ADMIN_EMAIL, role="admin")
         db.session.add(user)
-    user.role="admin"
-    password=secrets.token_urlsafe(18)
-    user.set_password(password)
+
+    user.role = "admin"
+    user.set_password(ADMIN_PASSWORD)
     db.session.commit()
-    print(f"Admin login: {EMAIL}")
-    print(f"One-time password: {password}")
-    print("Save this password now. Change it after your first sign-in; it cannot be retrieved later.")
+
+print(f"Admin login: {ADMIN_EMAIL}")
+print(f"ADMIN_PASSWORD ={ADMIN_PASSWORD}")
+print("Admin password has been set.")
